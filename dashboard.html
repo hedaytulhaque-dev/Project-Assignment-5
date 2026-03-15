@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GitHub Issues Tracker Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+    <header class="bg-white shadow sticky top-0">
+
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row gap-4 justify-between items-center">
+
+            <div class="flex items-center gap-3">
+
+                <img src="images/github-logo.png" class="w-8">
+
+                <h1 class="font-bold text-lg">
+                    GitHub Issues Tracker
+                </h1>
+
+            </div>
+
+            <div class="flex w-full md:w-auto gap-2">
+
+                <input id="searchInput" type="text" placeholder="Search issues..."
+                    class="input input-bordered w-full md:w-72">
+
+                <button onclick="searchIssue()" class="btn bg-indigo-600 hover:bg-indigo-700 text-white border-none">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <div class="flex gap-2 mb-6">
+
+            <button class="tabBtn btn btn-sm bg-indigo-600 text-white" onclick="changeTab('all',this)">
+                All
+            </button>
+
+            <button class="tabBtn btn btn-sm" onclick="changeTab('open',this)">
+                Open
+            </button>
+
+            <button class="tabBtn btn btn-sm" onclick="changeTab('closed',this)">
+                Closed
+            </button>
+
+        </div>
+
+        <div class="flex justify-between items-center mb-6">
+
+            <div class="flex items-center gap-3">
+
+                <img src="images/Aperture.png" class="w-7">
+
+                <h2 class="text-xl font-bold">
+                    <span id="issueCount">0</span> Issues
+                </h2>
+
+            </div>
+
+            <div class="flex gap-4 text-sm">
+
+                <div class="flex items-center gap-1">
+                    <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                    Open
+                </div>
+
+                <div class="flex items-center gap-1">
+                    <span class="w-3 h-3 bg-purple-600 rounded-full"></span>
+                    Closed
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="loading" class="flex justify-center py-20 hidden">
+
+            <span class="loading loading-bars loading-lg text-indigo-600"></span>
+
+        </div>
+
+        <div id="issueContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        </div>
+
+    </main>
+
+    <dialog id="modalBox" class="modal"></dialog>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>
